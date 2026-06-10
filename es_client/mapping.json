@@ -1,0 +1,69 @@
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "french_analyzer": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding", "french_stop"]
+        }
+      },
+      "filter": {
+        "french_stop": {
+          "type": "stop",
+          "stopwords": "_french_"
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "doc_id": { "type": "keyword" },
+      "date": { "type": "date", "format": "yyyy-MM-dd" },
+      "annee": { "type": "integer" },
+      "trimestre": { "type": "integer" },
+      "region": { "type": "keyword" },
+      "location": { "type": "geo_point" },
+      "culture": { "type": "keyword" },
+      "stade_phenologique": { "type": "keyword" },
+      "temperature_max_c": { "type": "float" },
+      "temperature_min_c": { "type": "float" },
+      "temperature_moy_c": { "type": "float" },
+      "precipitation_mm": { "type": "float" },
+      "humidite_pct": { "type": "float" },
+      "vitesse_vent_kmh": { "type": "float" },
+      "indice_secheresse": { "type": "float" },
+      "hauteur_plante_cm": { "type": "float" },
+      "nombre_feuilles": { "type": "integer" },
+      "indice_chlorophylle": { "type": "float" },
+      "biomasse_fraiche_kg_m2": { "type": "float" },
+      "biomasse_seche_kg_m2": { "type": "float" },
+      "teneur_eau_pct": { "type": "float" },
+      "densite_plants_m2": { "type": "float" },
+      "taux_germination_pct": { "type": "float" },
+      "stress_hydrique": { "type": "float" },
+      "stress_thermique": { "type": "float" },
+      "qualite_grain": { "type": "keyword" },
+      "taux_matiere_seche_pct": { "type": "float" },
+      "superficie_ha": { "type": "float" },
+      "production_tonnes": { "type": "float" },
+      "rendement_kg_ha": { "type": "float" },
+      "prix_producteur_ariary_kg": { "type": "float" },
+      "prix_marche_ariary_kg": { "type": "float" },
+      "exportation_tonnes": { "type": "float" },
+      "importation_tonnes": { "type": "float" },
+      "valeur_export_usd": { "type": "float" },
+      "cout_intrant_ariary_ha": { "type": "float" },
+      "type_zone_climatique": { "type": "keyword" },
+      "zone_agroecologique": { "type": "keyword" },
+      "type_sol": { "type": "keyword" },
+      "altitude_m": { "type": "float" },
+      "indice_vulnerabilite_climatique": { "type": "float" },
+      "acces_irrigation_pct": { "type": "float" },
+      "taux_couverture_forestiere_pct": { "type": "float" },
+      "pluviometrie_annuelle_mm": { "type": "float" },
+      "temperature_annuelle_moy_c": { "type": "float" },
+      "presence_marche_agricole": { "type": "keyword" }
+    }
+  }
+}

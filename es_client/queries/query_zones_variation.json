@@ -1,0 +1,47 @@
+{
+  "_comment": "Zones avec fortes variations climatiques — geo_distance + agrégation par région",
+  "size": 0,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "geo_distance": {
+            "distance": "500km",
+            "location": { "lat": -20.0, "lon": 47.0 }
+          }
+        },
+        {
+          "range": { "annee": { "gte": 2018, "lte": 2024 } }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "par_region": {
+      "terms": { "field": "region", "size": 22 },
+      "aggs": {
+        "centroide":         { "geo_centroid": { "field": "location" } },
+        "temp_moy":          { "avg": { "field": "temperature_moy_c" } },
+        "temp_max":          { "max": { "field": "temperature_max_c" } },
+        "temp_min":          { "min": { "field": "temperature_min_c" } },
+        "amplitude_moy":     { "avg": { "field": "temperature_max_c" } },
+        "precip_moy":        { "avg": { "field": "precipitation_mm"  } },
+        "secheresse_moy":    { "avg": { "field": "indice_secheresse" } },
+        "vulnerabilite_moy": { "avg": { "field": "indice_vulnerabilite_climatique" } },
+        "top_culture":       { "terms": { "field": "culture", "size": 1 } },
+        "variation_annuelle": {
+          "terms": { "field": "annee", "size": 10 },
+          "aggs": {
+            "temp_annuelle": { "avg": { "field": "temperature_moy_c" } }
+          }
+        }
+      }
+    },
+    "zones_critiques": {
+      "filter": { "range": { "indice_vulnerabilite_climatique": { "gte": 0.7 } } },
+      "aggs": {
+        "regions_critiques": { "terms": { "field": "region", "size": 10 } }
+      }
+    }
+  }
+}

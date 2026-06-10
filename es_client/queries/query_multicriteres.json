@@ -1,0 +1,36 @@
+{
+  "_comment": "Recherche multi-critères : culture + température + prix + stress + région",
+  "size": 20,
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": { "culture": "Riz" }
+        }
+      ],
+      "filter": [
+        { "range": { "temperature_moy_c":         { "gte": 15, "lte": 35 } } },
+        { "range": { "precipitation_mm":           { "lte": 300 } } },
+        { "range": { "prix_producteur_ariary_kg":  { "gte": 500, "lte": 5000 } } },
+        { "range": { "stress_hydrique":            { "gte": 0.0 } } }
+      ],
+      "should": [
+        { "term":  { "region": { "value": "Analamanga", "boost": 2.0 } } },
+        { "range": { "rendement_kg_ha":      { "gte": 1000, "boost": 1.2 } } },
+        { "range": { "taux_germination_pct": { "gte": 80,   "boost": 1.1 } } }
+      ],
+      "minimum_should_match": 0
+    }
+  },
+  "sort": [
+    { "_score": { "order": "desc" } },
+    { "date":   { "order": "desc" } }
+  ],
+  "_source": [
+    "doc_id", "date", "region", "culture", "stade_phenologique",
+    "temperature_moy_c", "precipitation_mm", "indice_secheresse",
+    "prix_producteur_ariary_kg", "prix_marche_ariary_kg",
+    "rendement_kg_ha", "stress_hydrique", "stress_thermique",
+    "qualite_grain", "type_zone_climatique", "location"
+  ]
+}

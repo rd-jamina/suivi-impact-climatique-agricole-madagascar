@@ -1,0 +1,56 @@
+{
+  "_comment": "Cultures en stress hydrique ou thermique élevé — corrèle climat + biométrie",
+  "size": 50,
+  "query": {
+    "bool": {
+      "filter": [
+        { "range": { "stress_hydrique":  { "gte": 0.6 } } },
+        { "range": { "stress_thermique": { "gte": 0.6 } } }
+      ],
+      "should": [
+        { "range": { "indice_secheresse":     { "gte": 0.7, "boost": 1.5 } } },
+        { "range": { "temperature_moy_c":     { "gte": 30,  "boost": 1.2 } } },
+        { "range": { "taux_germination_pct":  { "lte": 60,  "boost": 1.3 } } }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "sort": [
+    { "stress_hydrique":  { "order": "desc" } },
+    { "stress_thermique": { "order": "desc" } }
+  ],
+  "_source": [
+    "doc_id", "date", "region", "culture", "stade_phenologique",
+    "stress_hydrique", "stress_thermique",
+    "temperature_moy_c", "precipitation_mm", "indice_secheresse",
+    "hauteur_plante_cm", "taux_germination_pct", "qualite_grain",
+    "biomasse_fraiche_kg_m2", "indice_chlorophylle"
+  ],
+  "aggs": {
+    "par_culture": {
+      "terms": { "field": "culture", "size": 10 },
+      "aggs": {
+        "stress_h_moy":  { "avg": { "field": "stress_hydrique"  } },
+        "stress_t_moy":  { "avg": { "field": "stress_thermique" } },
+        "germination":   { "avg": { "field": "taux_germination_pct" } }
+      }
+    },
+    "par_region": {
+      "terms": { "field": "region", "size": 22 },
+      "aggs": {
+        "stress_h_moy": { "avg": { "field": "stress_hydrique"  } },
+        "stress_t_moy": { "avg": { "field": "stress_thermique" } }
+      }
+    },
+    "seuil_critique": {
+      "filter": {
+        "bool": {
+          "filter": [
+            { "range": { "stress_hydrique":  { "gte": 0.8 } } },
+            { "range": { "stress_thermique": { "gte": 0.8 } } }
+          ]
+        }
+      }
+    }
+  }
+}

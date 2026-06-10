@@ -1,0 +1,26 @@
+# Interface utilisateur
+streamlit==1.45.1
+
+# Manipulation des données
+pandas==2.2.2
+numpy==1.26.4
+
+# Elasticsearch Cloud
+elasticsearch==8.13.0
+
+# Variables d'environnement
+python-dotenv==1.0.1
+
+# Visualisation
+matplotlib==3.9.0
+plotly==5.22.0
+
+# Cartographie (si vous affichez des cartes)
+folium==0.16.0
+streamlit-folium==0.20.0
+
+# Analyse exploratoire
+jupyter==1.0.0
+
+# Tests
+pytest==8.2.0
